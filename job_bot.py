@@ -10,8 +10,8 @@ from datetime import datetime
 from playwright.sync_api import sync_playwright
 
 # Configuration
-LINKEDIN_EMAIL = input("LinkedIn Email: ")
-LINKEDIN_PASSWORD = input("LinkedIn Password: ")
+LINKEDIN_EMAIL = os.getenv('LINKEDIN_EMAIL') or input("LinkedIn Email: ")
+LINKEDIN_PASSWORD = os.getenv('LINKEDIN_PASSWORD') or input("LinkedIn Password: ")
 PHONE = "+972-52-329-6692"
 MAX_APPLICATIONS = 5
 MIN_MATCH_SCORE = 85
