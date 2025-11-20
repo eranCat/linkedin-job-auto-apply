@@ -1,0 +1,22 @@
+name: LinkedIn Job Bot
+
+on:
+  schedule:
+    - cron: '0 8 * * *'  # Daily at 8 AM IST
+  workflow_dispatch:      # Manual trigger button
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - run: python3 -m playwright install chromium
+      - name: Run LinkedIn Job Bot
+        env:
+          LINKEDIN_EMAIL: ${{ secrets.LINKEDIN_EMAIL }}
+          LINKEDIN_PASSWORD: ${{ secrets.LINKEDIN_PASSWORD }}
+        run: python3 job_bot.py
